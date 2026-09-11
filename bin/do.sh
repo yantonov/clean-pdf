@@ -5,6 +5,4 @@ cd "$(dirname "$0")"
 
 ./service/convert.sh
 
-./service/cleanup.sh
-
 ./service/rename.sh

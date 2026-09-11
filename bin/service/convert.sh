@@ -67,6 +67,7 @@ for INPUT in "$DIR"/*.pdf; do
         cp "$INPUT" "$OUTPUT"
         if [ -f "$OUTPUT" ]; then
             echo "  Copied to: $OUTPUT"
+            rm "$INPUT"
         else
             echo "  Failed to copy: $INPUT"
         fi
@@ -85,6 +86,7 @@ for INPUT in "$DIR"/*.pdf; do
 
         if [ -f "$OUTPUT" ]; then
             echo "  Cleaned PDF saved as: $OUTPUT"
+            rm "$INPUT"
         else
             echo "  Failed to sanitize: $INPUT"
         fi
