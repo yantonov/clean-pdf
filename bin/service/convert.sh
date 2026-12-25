@@ -29,10 +29,11 @@ fi
 # Determine input directory
 if [ $# -eq 0 ]; then
     DIR="$HOME/Downloads"
-elif [ $# -eq 1 ]; then
+elif [ $# -le 2 ]; then
     DIR="$1"
+    OUTPUT_DIR="${2:-$DIR/output}"
 else
-    echo "Usage: $0 /path/to/directory"
+    echo "Usage: $0 /path/to/input/directory [/path/to/output/directory]"
     exit 1
 fi
 
@@ -42,7 +43,7 @@ if [ ! -d "$DIR" ]; then
 fi
 
 # Create output directory
-OUTPUT_DIR="$DIR/output"
+OUTPUT_DIR="${OUTPUT_DIR:-$DIR/output}"
 mkdir -p "$OUTPUT_DIR"
 
 # Determine stats.sh path

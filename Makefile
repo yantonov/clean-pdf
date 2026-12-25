@@ -31,9 +31,14 @@ install:
 	@./bin/service/install.sh
 
 convert:
-	@./bin/service/convert.sh $(if $(DIR),"$(DIR)")
-	@./bin/service/rename.sh $(if $(DIR),"$(DIR)/output","$(HOME)/Downloads/output")
-	@./bin/service/rename.sh "../epub"
+	@./bin/service/convert.sh "$(INPUT_DIR)" "$(OUTPUT_DIR)"
+	@./bin/service/rename.sh "$(RENAME_DIR)"
+	@./bin/service/rename.sh "$(EPUB_RENAME_DIR)"
 
 rename:
-	@./bin/service/rename.sh $(if $(DIR),"$(DIR)","../epub")
+	@./bin/service/rename.sh "$(RENAME_DIR)"
+
+INPUT_DIR ?= $(HOME)/Downloads
+OUTPUT_DIR ?= $(INPUT_DIR)/output
+RENAME_DIR ?= $(OUTPUT_DIR)
+EPUB_RENAME_DIR ?= ../epub
