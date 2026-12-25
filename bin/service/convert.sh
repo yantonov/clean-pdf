@@ -15,7 +15,14 @@ elif command -v gs >/dev/null 2>&1; then
     GS_CMD="gs"
     PDFSETTINGS="/prepress"
 else
-    echo "Error: Ghostscript not found. Please install Ghostscript."
+    case "$(uname -s)" in
+        Darwin)
+            echo "Error: Ghostscript not found. Install it with: brew install ghostscript"
+            ;;
+        *)
+            echo "Error: Ghostscript not found. Install it from https://ghostscript.com/releases/gsdnld.html and ensure it is available on PATH."
+            ;;
+    esac
     exit 1
 fi
 
