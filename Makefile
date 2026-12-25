@@ -1,22 +1,22 @@
-.PHONY: help help-all check install convert rename
+.PHONY: check convert help help-all install rename
 
 .DEFAULT_GOAL := help
 
 help:
 	@echo "Usage: make [target]"
 	@echo ""
-	@echo "  check   - validate shell and Python syntax"
-	@echo "  install - download PDF inspection scripts"
+	@echo "  check   - Full verification"
 	@echo "  convert - process PDFs in ~/Downloads or DIR"
+	@echo "  install - download PDF inspection scripts"
 	@echo "  rename  - rename PDFs and EPUBs in ../epub or DIR"
 	@echo ""
 	@echo "Run 'make help-all' for the full list, including internal targets."
 
 help-all:
 	@echo "Public targets:"
-	@echo "  check   - validate shell and Python syntax"
-	@echo "  install - download PDF inspection scripts"
+	@echo "  check   - Full verification"
 	@echo "  convert - process PDFs in ~/Downloads or DIR"
+	@echo "  install - download PDF inspection scripts"
 	@echo "  rename  - rename PDFs and EPUBs in ../epub or DIR"
 	@echo ""
 	@echo "Internal targets (typically called via check):"
